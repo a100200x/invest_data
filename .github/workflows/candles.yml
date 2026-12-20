@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       - run: |
           pip install polars duckdb pandas
-          pip install t-tech-investments --trusted-host opensource.tbank.ru --index-url https://tbank.ru/opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
+          pip install t-tech-investments --trusted-host opensource.tbank.ru --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
       - env:
           INVEST_TOKEN: ${{ secrets.INVEST_TOKEN }}
         run: |
