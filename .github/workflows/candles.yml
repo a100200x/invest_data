@@ -1,4 +1,4 @@
-name: BigTech Minute Logs
+name: MOEX Data Lake & Analytics
 
 on:
   schedule:
@@ -17,13 +17,15 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          pip install polars
-          pip install t-tech-investments --trusted-host opensource.tbank.ru --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
+          pip install polars duckdb pandas
+          pip install t-tech-investments --trusted-host opensource.tbank.ru --index-url https://tbank.ru
       - env:
           INVEST_TOKEN: ${{ secrets.INVEST_TOKEN }}
-        run: python fetch_bigtech.py
+        run: |
+          python fetch_stocks.py
+          python analyze.py
       - run: |
           git config user.name "DataBot"
           git config user.email "bot@https://github.com"
-          git add logs/
-          git diff --staged --quiet || (git commit -m "Logs $(date -u +%F)" && git push)
+          git add data/ README.md
+          git diff --staged --quiet || (git commit -m "Data & Report $(date -u +%F)" && git push)
