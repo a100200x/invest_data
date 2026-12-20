@@ -21,7 +21,6 @@ def run_job():
     now_msk = datetime.now(MSK)
     end_msk = now_msk.replace(hour=0, minute=0, second=0, microsecond=0)
     start_msk = end_msk - timedelta(days=1)
-    day_label = start_msk.strftime("%Y-%m-%d")
 
     start_utc = start_msk.astimezone(timezone.utc)
     end_utc = end_msk.astimezone(timezone.utc)
@@ -53,9 +52,10 @@ def run_job():
                 })
 
             if rows:
+                actual_trade_date = rows[0]["ts"].strftime("%Y-%m-%d")
                 folder = Path(f"data/candles_1m/sector={sector}/ticker={ticker}")
                 folder.mkdir(parents=True, exist_ok=True)
-                pl.DataFrame(rows).write_parquet(folder / f"{day_label}.parquet")
+                pl.DataFrame(rows).write_parquet(folder / f"{actual_trade_date}.parquet")
 
 if __name__ == "__main__":
     run_job()
