@@ -5,17 +5,20 @@ on:
     - cron: '0 22 * * 2-6'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: |
           pip install polars
-          pip install t-tech-investments --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
+          pip install t-tech-investments --trusted-host opensource.tbank.ru --index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
       - env:
           INVEST_TOKEN: ${{ secrets.INVEST_TOKEN }}
         run: python fetch_bigtech.py
